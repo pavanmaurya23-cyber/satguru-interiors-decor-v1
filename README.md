@@ -1,83 +1,42 @@
 # Satguru Interiors & Decor – Website
 
-Static website (plain HTML/CSS/JS, no build step) for Satguru Interiors & Decor – painting and interior solutions across Nashik, Mumbai, Gujarat and Pune.
+Plain HTML website, **no folders and no build step**. Every file sits in one single level, so it can be uploaded to GitHub in one go.
 
-## Structure
+## Files (all in the same folder)
 
-```
-index.html        # Home            -> /
-about/index.html  # About           -> /about/
-services/index.html  # Services     -> /services/
-contact/index.html   # Contact      -> /contact/
-images/           # photos used by the site
-sitemap.xml       # list of pages for Google
-robots.txt        # tells Google it may crawl, and where the sitemap is
-favicon.svg
-netlify.toml      # Netlify settings
-vercel.json       # Vercel settings
-robots.txt
-```
-
-Each page is its own real web address, which is what Google needs to list them separately.
+- `index.html`, `about.html`, `services.html`, `contact.html` – the four pages
+- `hero-*.jpg`, `about-team.jpg`, `project-*.jpg` – pictures
+- `sitemap.xml`, `robots.txt`, `favicon.svg` – for Google
+- `vercel.json`, `netlify.toml` – host settings (optional, already set)
 
 ## Open it on your computer
 
-Right-click the zip → **Extract All** first (opening `index.html` from inside the zip will NOT work), then double-click `index.html` in the extracted folder. The menu links and images work offline because all paths are relative.
+Right-click the zip → **Extract All**, then double-click `index.html`.
 
-## Upload to GitHub
+## Upload to GitHub (easy way)
 
-1. Create a new repository on github.com (for example `satguru-interiors-decor`). Leave "Add a README" unticked.
-2. On the empty repo page click **uploading an existing file**, drag in everything from this folder (including the `images` folder), then **Commit changes**.
-   Or from a terminal inside this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/satguru-interiors-decor.git
-   git push -u origin main
-   ```
+1. Extract the zip.
+2. On github.com open your repository → **Add file → Upload files**.
+3. Open the extracted folder, press **Ctrl+A** to select all files, and drag them onto the GitHub page (or use "choose your files" and select all). There are no folders to worry about.
+4. Delete the old `about`, `services`, `contact` and `images` folders from the repository if they exist (open the folder → "..." menu → Delete directory), then **Commit changes**.
 
-## Connect GitHub to each host
+**GitHub Desktop:** copy all the extracted files into your local repository folder (replace the old ones), then in GitHub Desktop write a summary, click **Commit to main**, then **Push origin**.
 
-Use these settings on every host: **Branch** `main`, **Build command** empty, **Output / publish directory** `.` (the repo root).
+## Connect to a host (same on all)
 
-### Netlify
-1. Add new site → **Import an existing project** → GitHub → choose the repo.
-2. Leave the build command empty and publish directory as `.` (already set by `netlify.toml`). Deploy.
-3. Every push to `main` redeploys automatically. Add your domain under **Domain management**.
+Branch `main`, build command empty, output directory `.` (repo root).
 
-### Vercel
-1. Add New → **Project** → import the GitHub repo.
-2. Framework Preset: **Other**. Leave Build Command empty and Output Directory `.`. Deploy.
-3. Every push to `main` redeploys automatically. Add your domain under **Settings → Domains**.
-
-### Hostinger
-Hostinger shared and Business plans can pull from GitHub (hPanel → **Advanced → Git**):
-1. Repository: `https://github.com/<your-username>/satguru-interiors-decor.git`, branch `main`, install path: leave empty for `public_html`.
-2. For a private repo, add the SSH deploy key that hPanel shows under the repo's **Settings → Deploy keys** on GitHub.
-3. Click **Create**, then **Deploy**. Turn on **Auto deployment** and copy the Webhook URL into the repo's **Settings → Webhooks** (content type `application/json`, "Just the push event") so each push updates the site.
-
-If your Hostinger plan has no Git option, upload `index.html` and `images/` into `public_html` using File Manager instead.
-
-## Editing
-
-Change text directly in the page file (`index.html`, `about/index.html`, …). The header and footer repeat in all four files, so change them in each (search for the wording you want), commit, and the hosts redeploy. Replace any photo by uploading a new file with the same name into `images/`.
-
-## Contact details used on the site
-
-Phone / WhatsApp: +91 98234 43913 · Damodar Nagar, Pathardi Phata, Nashik, Maharashtra 422010
-
+- **Netlify:** Add new site → Import from GitHub → pick the repo → Deploy.
+- **Vercel:** Add New → Project → import the repo → Framework "Other" → Deploy.
+- **Hostinger:** hPanel → Advanced → Git → repository URL, branch `main`, leave install path empty → Create → Deploy (turn on auto deployment). Or upload all files into `public_html` with File Manager.
 
 ## Getting found on Google
 
-If you change the website address (for example to a custom domain), replace `https://satguruinterior.vercel.app` in `sitemap.xml`, `robots.txt` and the `canonical` / `og:` tags in the four HTML files.
+If you use a different web address, replace `https://satguru-interiors-decor-v1.vercel.app` in `sitemap.xml`, `robots.txt` and the `canonical` / `og:` lines in the four HTML files.
 
-1. Open https://search.google.com/search-console and sign in with a Google account.
-2. **Add property → URL prefix** → enter `https://satguruinterior.vercel.app/`.
-3. Verify with the **HTML tag** method: copy the `<meta name="google-site-verification" ...>` line and paste it into the `<head>` of `index.html` where the comment says so. Commit, wait for the redeploy, then click **Verify**.
-4. **Sitemaps** → enter `sitemap.xml` → Submit.
-5. **URL inspection** → paste each of the four page addresses → **Request indexing**.
-6. Indexing usually takes a few days to a few weeks. Check with a Google search for `site:satguruinterior.vercel.app`.
+1. https://search.google.com/search-console → Add property → URL prefix → your address.
+2. Verify with the HTML tag: paste Google's `<meta name="google-site-verification" ...>` line into `index.html` where the comment says, redeploy, click Verify.
+3. Sitemaps → submit `sitemap.xml`. URL inspection → Request indexing for each page.
+4. In Vercel, check Settings → Deployment Protection is not blocking the live site.
 
-In Vercel, also check **Settings → Deployment Protection** is not blocking the production site.
+Contact on the site: +91 98234 43913 · Damodar Nagar, Pathardi Phata, Nashik, Maharashtra 422010

@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://satguruinterior.vercel.app/</loc>
+    <loc>https://satguru-interiors-decor-v1.vercel.app/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://satguruinterior.vercel.app/about/</loc>
+    <loc>https://satguru-interiors-decor-v1.vercel.app/about.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://satguruinterior.vercel.app/services/</loc>
+    <loc>https://satguru-interiors-decor-v1.vercel.app/services.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://satguruinterior.vercel.app/contact/</loc>
+    <loc>https://satguru-interiors-decor-v1.vercel.app/contact.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

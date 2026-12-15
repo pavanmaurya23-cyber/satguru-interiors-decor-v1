@@ -3,11 +3,9 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
-  "cleanUrls": true,
-  "trailingSlash": true,
   "headers": [
     {
-      "source": "/images/(.*)",
+      "source": "/(.*)\\.jpg",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
